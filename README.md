@@ -107,7 +107,7 @@ Geographically, projects are coordinated across `57` countries, led by the Unite
 #### Preliminary Text Analysis
 We also inspected the lemmatized corpus vocabulary to check for uninformative  terms and domain-specific vocabulary differences across classes.
 
-![Most Frequent Terms and Corpus Word Cloud](figures/analysis_wordcloud.jpg)
+![Most Frequent Terms and Corpus Word Cloud](figures/analysis_wordcloud.png)
 
 As seen in the frequency chart and word cloud, general grant-writing terms such as `project`, `new`, `research`, `develop`, `study`, and `approach` appear most frequently across the entire corpus (`15,000` to `40,000` occurrences). Because these administrative words appear in nearly every proposal regardless of scientific discipline, down-weighting common terms through `max_df` filtering and sublinear TF-IDF scaling is important for separating topics.
 
@@ -268,7 +268,7 @@ Overall, the macro-averaged precision (`0.36`) is lower than the macro-averaged 
 ### 4.4 Error Analysis: Where Do the Models Fail?
 Of the `4,798` test projects, `2,392` (`49.85%`) are misclassified by the best model. The confusion matrix of the 15 most frequent classes (row-normalized) is shown below.
 
-![Confusion Matrix of the 15 most frequent Level 2 classes](figures/confusion_matrix_top15.png)
+![Confusion Matrix of the 15 most frequent Level 2 classes](figures/confusion_matrix_tfidf_linsvc.png)
 
 **Sibling vs. unrelated categories.** `804` errors (`33.61%`) stay within the same Level 1 domain (sibling categories), and `1,588` errors (`66.39%`) cross a domain boundary. However, the most frequent confusions are between topically adjacent categories, even when they belong to different Level 1 domains:
 
@@ -313,7 +313,7 @@ In the extension, we investigated how much of the classification performance cou
 
 **Metadata features:** project duration in days, start year, logarithm of the total cost and of the EU contribution, cyclic (sine/cosine) encoding of the start and end day of the year, the number of participating countries (derived from `countryContr`), and the one-hot encoded coordinator country. Numerical features were standardized, and the encoders were fitted on the training split only. The few projects with missing metadata (`9` in training, `2` in test) were dropped from this experiment, which leaves `22,378` training and `4,796` test projects. All models are Logistic Regression classifiers; the text-only baselines were retrained on exactly the same subset, so that all rows of the table are comparable. For the combined models, `C` was taken from the corresponding text-only grid search.
 
-![Grid Search Metadata only Logistic Regression](figures/grid_search_meta_only_logreg.png)
+![Grid Search Metadata only Logistic Regression](figures/grid_search_meta_logreg.png)
 
 **Test results:**
 
